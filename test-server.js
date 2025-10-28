@@ -26,6 +26,9 @@ app.use('/api/', limiter);
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Static files middleware
+app.use(express.static('public'));
+
 // Logging middleware
 app.use(morgan('combined'));
 

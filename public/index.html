@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Supply Chain Management Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dashboard-card {
+            transition: transform 0.2s;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .api-endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin: 5px 0;
+        }
+        .status-badge {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #28a745;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-pills me-2"></i>
+                Medicine Supply Chain Platform
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text">
+                    <span class="status-badge"></span>
+                    System Online
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-4">SOA-Based Medicine Supply Chain Management</h1>
+                <p class="lead">Comprehensive platform for managing medicine supply chain operations with microservices architecture</p>
+            </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card dashboard-card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-server fa-2x mb-2"></i>
+                        <h5>API Status</h5>
+                        <p class="mb-0" id="api-status">Checking...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card dashboard-card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-pills fa-2x mb-2"></i>
+                        <h5>Medicines</h5>
+                        <p class="mb-0" id="medicine-count">Loading...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card dashboard-card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-boxes fa-2x mb-2"></i>
+                        <h5>Inventory Items</h5>
+                        <p class="mb-0" id="inventory-count">Loading...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card dashboard-card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-2x mb-2"></i>
+                        <h5>Active Users</h5>
+                        <p class="mb-0" id="user-count">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Overview -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-cogs me-2"></i>Microservices Architecture</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-user-shield me-2"></i>User Management Service</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-check text-success me-2"></i>Authentication & Authorization</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Role-based Access Control</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Organization Management</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Two-Factor Authentication</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-boxes me-2"></i>Inventory Management Service</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-check text-success me-2"></i>Medicine Catalog Management</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Stock Level Tracking</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Expiry Date Monitoring</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Automated Alerts</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-shopping-cart me-2"></i>Order Management Service</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-check text-success me-2"></i>Order Lifecycle Management</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Purchase Order Processing</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Approval Workflows</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Status Tracking</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-truck me-2"></i>Supply Chain Tracking Service</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li><i class="fas fa-check text-success me-2"></i>Real-time Shipment Tracking</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Logistics Management</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Chain of Custody</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Environmental Monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Endpoints -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-code me-2"></i>API Endpoints</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Authentication</h6>
+                                <div class="api-endpoint">
+                                    <strong>POST</strong> /api/auth/login
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/api/auth/login', 'POST')">Test</button>
+                                </div>
+                                
+                                <h6 class="mt-3">Users</h6>
+                                <div class="api-endpoint">
+                                    <strong>GET</strong> /api/users
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/api/users', 'GET')">Test</button>
+                                </div>
+                                
+                                <h6 class="mt-3">Medicines</h6>
+                                <div class="api-endpoint">
+                                    <strong>GET</strong> /api/medicines
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/api/medicines', 'GET')">Test</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Inventory</h6>
+                                <div class="api-endpoint">
+                                    <strong>GET</strong> /api/inventory
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/api/inventory', 'GET')">Test</button>
+                                </div>
+                                
+                                <h6 class="mt-3">Orders</h6>
+                                <div class="api-endpoint">
+                                    <strong>GET</strong> /api/orders
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/api/orders', 'GET')">Test</button>
+                                </div>
+                                
+                                <h6 class="mt-3">Tracking</h6>
+                                <div class="api-endpoint">
+                                    <strong>GET</strong> /api/tracking
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/api/tracking', 'GET')">Test</button>
+                                </div>
+                                
+                                <h6 class="mt-3">System</h6>
+                                <div class="api-endpoint">
+                                    <strong>GET</strong> /health
+                                    <button class="btn btn-sm btn-outline-primary float-end" onclick="testEndpoint('/health', 'GET')">Test</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Results -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-flask me-2"></i>API Test Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="test-results">
+                            <p class="text-muted">Click "Test" buttons above to test API endpoints</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Data -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-pills me-2"></i>Sample Medicines</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="medicines-list">Loading...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-boxes me-2"></i>Sample Inventory</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="inventory-list">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Medicine Supply Chain Management Platform - SOA Architecture Demo</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = window.location.origin;
+
+        // Load initial data
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSystemStatus();
+            loadMedicines();
+            loadInventory();
+            loadUsers();
+        });
+
+        async function loadSystemStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                document.getElementById('api-status').textContent = data.status;
+            } catch (error) {
+                document.getElementById('api-status').textContent = 'Offline';
+            }
+        }
+
+        async function loadMedicines() {
+            try {
+                const response = await fetch(`${API_BASE}/api/medicines`);
+                const data = await response.json();
+                document.getElementById('medicine-count').textContent = data.data.medicines.length;
+                
+                const medicinesList = document.getElementById('medicines-list');
+                medicinesList.innerHTML = data.data.medicines.map(medicine => `
+                    <div class="mb-2">
+                        <strong>${medicine.name}</strong><br>
+                        <small class="text-muted">${medicine.category} - ${medicine.manufacturer}</small>
+                    </div>
+                `).join('');
+            } catch (error) {
+                document.getElementById('medicine-count').textContent = 'Error';
+                document.getElementById('medicines-list').innerHTML = '<p class="text-danger">Failed to load medicines</p>';
+            }
+        }
+
+        async function loadInventory() {
+            try {
+                const response = await fetch(`${API_BASE}/api/inventory`);
+                const data = await response.json();
+                document.getElementById('inventory-count').textContent = data.data.inventory.length;
+                
+                const inventoryList = document.getElementById('inventory-list');
+                inventoryList.innerHTML = data.data.inventory.map(item => `
+                    <div class="mb-2">
+                        <strong>${item.medicine.name}</strong><br>
+                        <small class="text-muted">Qty: ${item.quantity} ${item.unit} - Batch: ${item.batchNumber}</small>
+                    </div>
+                `).join('');
+            } catch (error) {
+                document.getElementById('inventory-count').textContent = 'Error';
+                document.getElementById('inventory-list').innerHTML = '<p class="text-danger">Failed to load inventory</p>';
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_BASE}/api/users`);
+                const data = await response.json();
+                document.getElementById('user-count').textContent = data.data.users.length;
+            } catch (error) {
+                document.getElementById('user-count').textContent = 'Error';
+            }
+        }
+
+        async function testEndpoint(endpoint, method) {
+            const testResults = document.getElementById('test-results');
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+
+                // Add sample data for POST requests
+                if (method === 'POST' && endpoint === '/api/auth/login') {
+                    options.body = JSON.stringify({
+                        email: 'admin@example.com',
+                        password: 'test123'
+                    });
+                }
+
+                const response = await fetch(`${API_BASE}${endpoint}`, options);
+                const data = await response.json();
+                
+                const resultHtml = `
+                    <div class="alert alert-${response.ok ? 'success' : 'danger'} alert-dismissible fade show">
+                        <strong>${method} ${endpoint}</strong> - Status: ${response.status}<br>
+                        <pre class="mt-2 mb-0">${JSON.stringify(data, null, 2)}</pre>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                testResults.innerHTML = resultHtml + testResults.innerHTML;
+            } catch (error) {
+                const resultHtml = `
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <strong>${method} ${endpoint}</strong> - Error: ${error.message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+                
+                testResults.innerHTML = resultHtml + testResults.innerHTML;
+            }
+        }
+    </script>
+</body>
+</html>
