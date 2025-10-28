@@ -62,6 +62,7 @@ app.use('/api/tracking', trackingRoutes);
 
 // Serve static files
 app.use('/uploads', express.static('uploads'));
+app.use(express.static('public'));
 
 // Basic frontend route
 app.get('/', (req, res) => {
